@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLD BY KHAN | Luxury Residential & Commercial Real Estate</title>
+
+    <!-- Google Fonts: Poppins & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+                --bronze-gold: rgba(131, 110, 74, 1);
+    --bronze-gold-soft: rgba(131, 110, 74, 0.14);
+    --bronze-gold-border: rgba(131, 110, 74, 0.45);
+            --obsidian: #0B0D10;
+            --charcoal: #13171D;
+            --slate-deep: #182328;
+            --alabaster: #FAF9F6;
+            --stone-warm: #F3EFE8;
+            --gold: #C6A45E;
+            --gold-light: #DFC386;
+            --gold-dark: #9D7D3E;
+            --border-subtle: rgba(198, 164, 94, 0.25);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--alabaster);
+            color: var(--obsidian);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-serif-editorial {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Palette Utilities */
+        .bg-obsidian {
+            background-color: var(--obsidian) !important;
+        }
+
+        .bg-charcoal {
+            background-color: var(--charcoal) !important;
+        }
+
+        .bg-slate-deep {
+            background-color: var(--slate-deep) !important;
+        }
+
+        .bg-alabaster {
+            background-color: var(--alabaster) !important;
+        }
+
+        .bg-stone-warm {
+            background-color: var(--stone-warm) !important;
+        }
+
+        .text-gold {
+            color: var(--gold) !important;
+        }
+
+        .text-gold-light {
+            color: var(--gold-light) !important;
+        }
+
+        .text-gold-dark {
+            color: var(--gold-dark) !important;
+        }
+
+        .border-gold-subtle {
+            border-color: var(--border-subtle) !important;
+        }
+
+        #luxuryPreloader {
+            position: fixed;
+            inset: 0;
+            background: var(--obsidian);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+        }
+
+        #luxuryPreloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader-bar {
+            width: 140px;
+            height: 1.5px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            margin-top: 1.25rem;
+            border-radius: 2px;
+        }
+
+        .preloader-bar::after {
+            content: '';
+            display: block;
+            width: 45%;
+            height: 100%;
+            background: var(--gold);
+            animation: preloadSlide 1.15s ease-in-out infinite;
+        }
+
+        @keyframes preloadSlide {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(250%);
+            }
+        }
+
+        /* Typography & Spacing */
+        .eyebrow {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: inline-block;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--obsidian);
+            font-weight: 500;
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            padding: 0.75rem 1.65rem;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 24px rgba(198, 164, 94, 0.22);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(198, 164, 94, 0.38);
+            color: var(--obsidian);
+        }
+
+        .btn-outline-gold {
+            border: 1px solid rgba(198, 164, 94, 0.55);
+            color: var(--gold-light);
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border-radius: 50px;
+            padding: 0.65rem 1.5rem;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: var(--obsidian);
+            border-color: var(--gold);
+        }
+
+        /* Top Offer Shimmer & Glass Navbar */
+        .vip-strip {
+            background: linear-gradient(90deg, #0B0D10 0%, #1C1912 50%, #0B0D10 100%);
+            border-bottom: 1px solid rgba(198, 164, 94, 0.28);
+            font-size: 0.76rem;
+        }
+
+        .navbar-glass {
+            background: rgba(11, 13, 16, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.4s ease;
+        }
+
+        .navbar-glass.scrolled {
+            background: rgba(11, 13, 16, 0.96);
+            border-bottom: 1px solid rgba(198, 164, 94, 0.25);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .scroll-line {
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .nav-link-luxury {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-size: 0.74rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 0.5rem 0 !important;
+            margin: 0 0.85rem;
+        }
+
+        .nav-link-luxury::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1.5px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link-luxury:hover {
+            color: var(--gold-light) !important;
+        }
+
+        .nav-link-luxury:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        /* .hero-section {
+            min-height: 96vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--obsidian);
+            padding-top: 130px;
+            padding-bottom: 70px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.48;
+            animation: slowZoom 24s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 13, 16, 0.85) 0%, rgba(11, 13, 16, 0.45) 50%, #0B0D10 100%);
+        } */
+/* Editorial Hero Banner */
+        .hero-section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--obsidian);
+            padding-top: 145px;
+            padding-bottom: 85px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.45;
+            animation: slowZoom 24s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 42%, rgba(11, 13, 16, 0.35) 0%, rgba(11, 13, 16, 0.85) 75%, #0B0D10 100%);
+        }
+
+        .hero-pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.45rem 1.25rem;
+            border-radius: 50px;
+            background: rgba(20, 23, 29, 0.72);
+            border: 1px solid rgba(198, 164, 94, 0.42);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.85rem, 6.2vw, 5.15rem);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -0.01em;
+            max-width: 880px;
+        }
+
+        .hero-search-dock {
+            max-width: 900px;
+            background: rgba(18, 21, 27, 0.86);
+            border: 1px solid rgba(198, 164, 94, 0.38);
+            border-radius: 1.25rem;
+            padding: 0.85rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .hero-field-box {
+            background: rgba(11, 13, 16, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.85rem;
+            padding: 0.65rem 1rem;
+            text-align: left;
+            transition: border-color 0.25s ease;
+        }
+
+        .hero-field-box:focus-within {
+            border-color: var(--gold);
+        }
+
+        .hero-field-box select {
+            background-color: transparent;
+            color: #FFFFFF;
+            font-size: 0.82rem;
+            font-weight: 400;
+            border: none;
+            width: 100%;
+            outline: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .hero-explore-btn {
+            background: linear-gradient(135deg, #D5B87A 0%, #C6A45E 100%);
+            color: #0B0D10;
+            border: none;
+            border-radius: 0.85rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            min-height: 58px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(198, 164, 94, 0.25);
+        }
+
+        .hero-explore-btn:hover {
+            background: linear-gradient(135deg, #E2C890 0%, #D2B16C 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(198, 164, 94, 0.38);
+            color: #0B0D10;
+        }
+
+        .hero-scroll-cue {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.55);
+            transition: color 0.3s ease;
+            z-index: 3;
+        }
+
+        .hero-scroll-cue:hover {
+            color: var(--gold-light);
+        }
+        /* Luxury Cards & Hover Animations */
+        .luxury-card {
+            border-radius: 1.15rem;
+            border: 1px solid rgba(11, 13, 16, 0.08);
+            background: #FFFFFF;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 45px rgba(11, 13, 16, 0.1);
+            border-color: rgba(198, 164, 94, 0.45);
+        }
+
+        .dark-card {
+            border-radius: 1.15rem;
+            background: var(--charcoal);
+            border: 1px solid rgba(198, 164, 94, 0.25);
+            transition: all 0.4s ease;
+        }
+
+        .dark-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Category Showcase Cards (Residential & Commercial - Image 6) */
+        .division-card {
+            position: relative;
+            height: 410px;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(198, 164, 94, 0.3);
+        }
+
+        .division-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .division-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .division-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 13, 16, 0.2) 0%, rgba(11, 13, 16, 0.88) 100%);
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .underline-cta {
+            display: inline-block;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 4px;
+            width: fit-content;
+            transition: all 0.3s ease;
+        }
+
+        .division-card:hover .underline-cta {
+            color: #FFFFFF;
+            padding-right: 10px;
+        }
+
+        /* Start With Your Budget Tiles (Image 1) */
+        .budget-tile {
+            border: 1px solid rgba(198, 164, 94, 0.3);
+            background: rgba(255, 255, 255, 0.02);
+            color: #FFFFFF;
+            border-radius: 0.9rem;
+            padding: 1.35rem 1rem;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .budget-tile:hover,
+        .budget-tile.active {
+            background: linear-gradient(135deg, rgba(198, 164, 94, 0.22), rgba(198, 164, 94, 0.08));
+            border-color: var(--gold);
+            color: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Toolkit Calculator Cards (Image 2) */
+        .calc-tool-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(11, 13, 16, 0.1);
+            border-radius: 1rem;
+            padding: 1.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .calc-tool-card:hover,
+        .calc-tool-card.active {
+            border-color: var(--gold);
+            box-shadow: 0 16px 34px rgba(198, 164, 94, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .calc-tool-card.active {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+            border-width: 1.5px;
+        }
+
+        /* Premium Filled Gold Range Slider (Image 3) */
+        .luxury-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: #2C3036;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .luxury-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .luxury-range::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        .luxury-range::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        /* Recognition & Awards Badges + Timeline (Images 4 & 5) */
+        .award-badge-box {
+            background: #FFFFFF;
+            border: 1px solid rgba(11, 13, 16, 0.08);
+            border-radius: 1rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.35s ease;
+            height: 100%;
+        }
+
+        .award-badge-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(198, 164, 94, 0.14);
+        }
+
+        .award-seal {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            margin: 0 auto 0.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #FFFDF8 0%, #F5EFE2 100%);
+            color: var(--obsidian);
+        }
+
+        .timeline-row {
+            border-bottom: 1px solid rgba(11, 13, 16, 0.1);
+            padding: 1.35rem 0;
+            transition: background-color 0.25s ease;
+        }
+
+        .timeline-row:hover {
+            background-color: rgba(198, 164, 94, 0.06);
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            border-radius: 0.65rem;
+        }
+
+        /* Luxury FAQ Accordion */
+        .accordion-luxury .accordion-item {
+            background: #FFFFFF;
+            border: 1px solid rgba(11, 13, 16, 0.09);
+            border-radius: 1rem !important;
+            margin-bottom: 0.85rem;
+            overflow: hidden;
+        }
+
+        .accordion-luxury .accordion-button {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--obsidian);
+            background: #FFFFFF;
+            padding: 1.25rem 1.5rem;
+            box-shadow: none !important;
+        }
+
+        .accordion-luxury .accordion-button:not(.collapsed) {
+            color: var(--gold-dark);
+            background: #FCF9F2;
+        }
+
+        .accordion-luxury .accordion-button::after {
+            filter: sepia(100%) saturate(300%) hue-rotate(5deg);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-control::placeholder {
+            color: #ffffffb5;
+        }
+
+        .form-control:focus {
+            border-color: #dfc386 !important;
+            outline: 0;
+            box-shadow: none;
+        }
+
+        .about-section {
+            padding: 5.5rem 0;
+            background-color: rgba(242, 239, 233, 0.78);
+            border-top: 1px solid rgba(11, 13, 16, 0.06);
+            border-bottom: 1px solid rgba(11, 13, 16, 0.06);
+            overflow: hidden;
+        }
+
+        /* Portrait Wrapper & Offset Architectural Frame */
+        .portrait-wrapper {
+            position: relative;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .portrait-accent-frame {
+            position: absolute;
+            top: -16px;
+            left: -16px;
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            border: 1.5px solid var(--gold-light);
+            z-index: 0;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .portrait-wrapper:hover .portrait-accent-frame {
+            transform: translate(6px, 6px);
+        }
+
+        .portrait-card {
+            position: relative;
+            z-index: 1;
+            border-radius: 18px;
+            overflow: hidden;
+            background-color: var(--charcoal);
+            aspect-ratio: 4 / 5;
+            box-shadow: 0 24px 50px -12px rgba(11, 13, 16, 0.28);
+        }
+
+        .portrait-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.7s ease;
+        }
+
+        .portrait-wrapper:hover .portrait-card img {
+            transform: scale(1.03);
+        }
+
+        .portrait-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 13, 16, 0.88) 0%, rgba(11, 13, 16, 0.15) 55%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.75rem;
+        }
+
+        .portrait-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            line-height: 1.35;
+            color: #E6D8BE;
+            margin: 0;
+        }
+
+        /* Floating Credential Badge */
+        .credential-badge {
+            position: absolute;
+            bottom: -38px;
+            right: -54px;
+            z-index: 2;
+            background-color: var(--obsidian);
+            color: #FFFFFF;
+            padding: 0.95rem 1.35rem;
+            border-radius: 14px;
+            border: 1px solid var(--gold-light);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .credential-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--gold-light);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Editorial Typography & Narrative */
+        .eyebrow-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--gold);
+            margin-bottom: 0.65rem;
+        }
+
+        .advisor-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.35rem, 4vw, 3.4rem);
+            font-weight: 600;
+            color: var(--obsidian);
+            line-height: 1.1;
+            margin-bottom: 0.35rem;
+        }
+
+        .advisor-heading span {
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .advisor-subtitle {
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .advisor-bio p {
+            font-size: 0.96rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: rgba(11, 13, 16, 0.78);
+            margin-bottom: 1.1rem;
+        }
+
+        /* Value Pillars */
+        .pillars-divider {
+            margin-top: 1.75rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid rgba(11, 13, 16, 0.1);
+        }
+
+        .pillar-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+        }
+
+        .pillar-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: var(--obsidian);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pillar-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--obsidian);
+            margin-bottom: 0.25rem;
+        }
+
+        .pillar-desc {
+            font-size: 0.78rem;
+            line-height: 1.6;
+            color: rgba(11, 13, 16, 0.65);
+            margin: 0;
+        }
+
+        /* Signature & Action Buttons */
+        .signature-block {
+            margin-top: 2.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .signature-script {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.85rem;
+            color: var(--obsidian);
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .signature-caption {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: rgba(11, 13, 16, 0.58);
+            margin-top: 0.25rem;
+        }
+
+        .btn-phone-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: 50px;
+            border: 1.25px solid var(--gold);
+            color: var(--obsidian);
+            background-color: transparent;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-phone-outline:hover {
+            background-color: var(--obsidian);
+            border-color: var(--obsidian);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .btn-bronze-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.88rem 1.75rem;
+            border-radius: 50px;
+            border: 1.25px solid var(--gold);
+            background-color: var(--gold);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(131, 110, 74, 0.28);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-bronze-primary:hover {
+            background-color: var(--gold-dark);
+            border-color: var(--gold);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(131, 110, 74, 0.36);
+        }
+
+        @media (max-width: 575.98px) {
+            .about-section {
+                padding: 3.75rem 0;
+            }
+
+            .portrait-accent-frame {
+                top: -10px;
+                left: -10px;
+            }
+
+            .credential-badge {
+                position: static;
+                margin-top: 1rem;
+                border-radius: 12px;
+            }
+
+            .btn-phone-outline,
+            .btn-bronze-primary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="luxuryPreloader">
+        <div class="d-flex align-items-center gap-3">
+            <svg width="36" height="44" viewBox="0 0 38 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M19 2C10.163 2 3 9.163 3 18C3 27.6 15.8 39.2 18.3 41.4C18.7 41.75 19.3 41.75 19.7 41.4C22.2 39.2 35 27.6 35 18C35 9.163 27.837 2 19 2Z"
+                    stroke="rgba(131, 110, 74, 1)" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M11.5 18.5L19 12L26.5 18.5" stroke="rgba(131, 110, 74, 1)" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14 17V24.5H24V17" stroke="rgba(131, 110, 74, 1)" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <div class="lh-1">
+                <div class="text-white fw-normal" style="letter-spacing: 0.28em; font-size: 1.05rem;">ALAMGIR KHAN</div>
+                <div class="text-gold mt-1" style="letter-spacing: 0.22em; font-size: 0.56rem;">TOP 1% REALTOR&reg;
+                </div>
+            </div>
+        </div>
+        <div class="preloader-bar"></div>
+    </div>
+    <!-- ==================== FIXED TOP VIP PRIVILEGE STRIP + GLASS NAVBAR ==================== -->
+    <div class="fixed-top">
+        <!-- Exclusive VIP Offer Top Bar -->
+        <div class="vip-strip py-2 text-white">
+            <div class="container d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 text-truncate">
+                    <!-- <span class="badge rounded-pill text-bg-warning bg-gold text-dark fw-semibold px-2.5 py-1" style="background-color: var(--gold) !important; font-size: 0.62rem; letter-spacing: 0.14em;">VIP PRIVILEGE</span> -->
+                    <span class="text-white-50 text-truncate fw-light">
+                        <strong class="text-gold-light fw-medium">Limited Private Mandate:</strong> Complimentary
+                        Architectural Staging &amp; 0% Marketing Fee for Sellers.
+                    </span>
+                </div>
+                <button onclick="openOfferModal('Complimentary Architectural Staging & 0% Marketing Fee')"
+                    class="btn btn-link text-gold text-decoration-none p-0 text-uppercase fw-medium text-nowrap"
+                    style="font-size: 0.68rem; letter-spacing: 0.15em;">
+                    Claim Offer &rarr;
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Glassmorphic Navigation -->
+        <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark navbar-glass py-2.5">
+            <div class="container">
+                <!-- Alamgir Khan Pin-House Logo Lockup -->
+                <a class="navbar-brand d-flex align-items-center gap-2.5" href="#">
+                    <svg width="34" height="42" viewBox="0 0 38 46" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path
+                            d="M19 2C10.163 2 3 9.163 3 18C3 27.6 15.8 39.2 18.3 41.4C18.7 41.75 19.3 41.75 19.7 41.4C22.2 39.2 35 27.6 35 18C35 9.163 27.837 2 19 2Z"
+                            stroke="rgba(131, 110, 74, 1)" stroke-width="2.2" stroke-linejoin="round" />
+                        <path d="M11.5 18.5L19 12L26.5 18.5" stroke="rgba(131, 110, 74, 1)" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M14 17V24.5H24V17" stroke="rgba(131, 110, 74, 1)" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div class="lh-1 ms-1">
+                        <div class="text-white fw-normal" style="letter-spacing: 0.25em; font-size: 0.95rem;">ALAMGIR
+                            KHAN</div>
+                        <div class="text-white-50 mt-1"
+                            style="letter-spacing: 0.14em; font-size: 0.5rem; text-transform: uppercase;">Personal Real
+                            Estate Corporation,</div>
+                        <div class="text-gold-light mt-1"
+                            style="letter-spacing: 0.18em; font-size: 0.5rem; text-transform: uppercase;">Top 1%
+                            Realtor&reg;</div>
+                    </div>
+                </a>
+
+                <div class="d-flex align-items-center gap-2 order-lg-3">
+                    <button onclick="openShortlistModal()" aria-label="Saved Estates"
+                        class="btn btn-outline-light rounded-circle position-relative d-flex align-items-center justify-content-center border-secondary border-opacity-50"
+                        style="width: 38px; height: 38px;">
+                        <i data-lucide="heart" style="width: 15px; height: 15px;"></i>
+                        <span id="shortlistCount"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-white"
+                            style="background: var(--gold); font-size: 0.58rem;">1</span>
+                    </button>
+
+                    <a href="tel:604-825-5171"
+                        class="btn btn-gold d-none d-sm-inline-flex align-items-center gap-2 py-2 px-3.5">
+                        <span>Call now</span>
+                    </a>
+
+                    <button class="navbar-toggler border-secondary ms-1" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarContent">
+                    <ul class="navbar-nav my-3 my-lg-0 text-center">
+                        <li class="nav-item"><a class="nav-link nav-link-luxury" href="#exclusive-offers">Offers</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link nav-link-luxury" href="#divisions">Portfolio</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-luxury" href="#services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-luxury" href="#toolkit">Calculators</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-luxury" href="#recognition">Awards</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-luxury" href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div id="scrollLine" class="scroll-line position-absolute bottom-0 start-0"></div>
+        </nav>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <!-- <section class="hero-section">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85"
+            alt="Luxury Architectural Estate"
+            class="hero-bg">
+        <div class="hero-overlay"></div>
+
+        <div class="container position-relative z-2 text-center text-white">
+            <div
+                class="d-inline-flex align-items-center gap-2 px-3.5 py-1.5 rounded-pill border border-gold-subtle bg-dark bg-opacity-50 mb-4">
+                <span class="rounded-circle" style="width: 6px; height: 6px; background: var(--gold);"></span>
+                <span class="eyebrow mb-0">Residential &amp; Commercial Advisory</span>
+            </div>
+
+            <h1 class="display-3 fw-medium mx-auto mb-3" style="max-width: 880px; line-height: 1.08;">
+                Curating Iconic <span class="fst-italic fw-normal text-gold-light">Homes</span> &amp; Trophy Investments
+            </h1>
+            <p class="lead text-white-50 fw-light mx-auto mb-5" style="max-width: 640px; font-size: 1rem;">
+                Award-winning representation, off-market access, and data-driven advisory for discerning families and
+                commercial investors.
+            </p>
+
+            <div class="mx-auto p-3 rounded-4 border border-gold-subtle shadow-lg"
+                style="max-width: 860px; background: rgba(19, 23, 29, 0.88); backdrop-filter: blur(14px);">
+                <form id="heroSearchForm" class="row g-2 align-items-center">
+                    <div class="col-12 col-md-4 text-start">
+                        <div class="px-3 py-2 rounded-3 bg-obsidian border border-secondary border-opacity-25">
+                            <label class="d-block text-gold text-uppercase"
+                                style="font-size: 0.6rem; letter-spacing: 0.18em;">Collection</label>
+                            <select id="heroCategory"
+                                class="form-select form-select-sm bg-transparent text-white border-0 p-0 shadow-none">
+                                <option value="all" class="bg-charcoal">All Residential &amp; Commercial</option>
+                                <option value="Residential" class="bg-charcoal">Residential Homes &amp; Condos</option>
+                                <option value="Commercial" class="bg-charcoal">Commercial &amp; Land</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 text-start">
+                        <div class="px-3 py-2 rounded-3 bg-obsidian border border-secondary border-opacity-25">
+                            <label class="d-block text-gold text-uppercase"
+                                style="font-size: 0.6rem; letter-spacing: 0.18em;">Target Budget</label>
+                            <select id="heroBudget"
+                                class="form-select form-select-sm bg-transparent text-white border-0 p-0 shadow-none">
+                                <option value="all" class="bg-charcoal">Any Price Range</option>
+                                <option value="0-500k" class="bg-charcoal">$0 – $500k</option>
+                                <option value="500k-800k" class="bg-charcoal">$500k – $800k</option>
+                                <option value="800k-1m" class="bg-charcoal">$800k – $1M</option>
+                                <option value="1m-1.5m" class="bg-charcoal">$1M – $1.5M</option>
+                                <option value="1.5m-3m" class="bg-charcoal">$1.5M – $3M</option>
+                                <option value="3m+" class="bg-charcoal">$3M+ Luxury Estates</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <button type="submit"
+                            class="btn btn-gold w-100 py-3 d-flex align-items-center justify-content-center gap-2">
+                            <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+                            <span>Browse Listings</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section> -->
+ <section class="hero-section">
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=2070&q=85"
+            alt="Luxury Architectural Estate at Dusk"
+            class="hero-bg">
+        <div class="hero-overlay"></div>
+
+        <div class="container position-relative z-2 text-center text-white my-auto">
+            <!-- Top Pill Eyebrow -->
+            <div class="hero-pill-badge mb-4">
+                <!-- <span class="rounded-circle" style="width: 5px; height: 5px; background: var(--gold);"></span> -->
+                <span class="eyebrow mb-0 text-capitalize" style="font-size: 0.65rem; letter-spacing: 0.22em;">ALAMGIR KHAN real estate </span>
+            </div>
+
+            <!-- Editorial Display Headline -->
+            <h1 class="hero-title mx-auto mb-3 text-white text-capitalize">
+                Your <span class="fst-italic fw-normal text-gold-light">dream home</span> awaits
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-white-50 fw-light mx-auto mb-5" style="max-width: 600px; font-size: 0.95rem; line-height: 1.7;">
+                Discreet representation, strategic market mastery, and white-glove advisory for discerning buyers, sellers, and global family offices.
+            </p>
+
+            <!-- 4-Column Glassmorphic Search Bar -->
+            <div class="hero-search-dock mx-auto">
+                <form id="heroSearchForm" class="row g-2 align-items-stretch">
+                    <!-- Location -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="hero-field-box h-100 d-flex flex-column justify-content-center">
+                            <label for="heroLocation" class="d-block text-gold text-uppercase mb-1"
+                                style="font-size: 0.58rem; letter-spacing: 0.18em; font-weight: 600;">Location</label>
+                            <select id="heroLocation" class="form-select form-select-sm shadow-none">
+                                <option value="all" class="bg-charcoal">All Prime Enclaves</option>
+                                <option value="South Surrey" class="bg-charcoal">South Surrey</option>
+                                <option value="White Rock" class="bg-charcoal">White Rock Coast</option>
+                                <option value="Panorama Ridge" class="bg-charcoal">Panorama Ridge</option>
+                                <option value="Morgan Creek" class="bg-charcoal">Morgan Creek</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Residence Type -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="hero-field-box h-100 d-flex flex-column justify-content-center">
+                            <label for="heroCategory" class="d-block text-gold text-uppercase mb-1"
+                                style="font-size: 0.58rem; letter-spacing: 0.18em; font-weight: 600;">Residence Type</label>
+                            <select id="heroCategory" class="form-select form-select-sm shadow-none">
+                                <option value="all" class="bg-charcoal">All Collections</option>
+                                <option value="Residential" class="bg-charcoal">Residential Estates</option>
+                                <option value="Commercial" class="bg-charcoal">Commercial &amp; Land</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Investment Range -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="hero-field-box h-100 d-flex flex-column justify-content-center">
+                            <label for="heroBudget" class="d-block text-gold text-uppercase mb-1"
+                                style="font-size: 0.58rem; letter-spacing: 0.18em; font-weight: 600;">Investment Range</label>
+                            <select id="heroBudget" class="form-select form-select-sm shadow-none">
+                                <option value="all" class="bg-charcoal">Any Valuation</option>
+                                <option value="500k-800k" class="bg-charcoal">$500k – $800k</option>
+                                <option value="800k-1m" class="bg-charcoal">$800k – $1M</option>
+                                <option value="1m-1.5m" class="bg-charcoal">$1M – $1.5M</option>
+                                <option value="1.5m-3m" class="bg-charcoal">$1.5M – $3M</option>
+                                <option value="3m+" class="bg-charcoal">$3M+ Ultra-Prime</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Explore Estates CTA -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <button type="submit"
+                            class="btn hero-explore-btn w-100 h-100 d-flex align-items-center justify-content-center gap-2">
+                            <i data-lucide="search" style="width: 15px; height: 15px;"></i>
+                            <span>Explore Estates</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Scroll Indicator -->
+        <a href="#exclusive-offers" class="hero-scroll-cue d-flex flex-column align-items-center gap-1">
+            <span style="font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase;">Scroll Down</span>
+            <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+        </a>
+    </section>
+    <!-- ==================== 1. EXCLUSIVE OFFERS SECTION (AT TOP) ==================== -->
+    <section id="exclusive-offers" class="py-5 bg-obsidian text-white border-top border-gold-subtle">
+        <div class="container py-4">
+            <div class="row align-items-end mb-4 reveal">
+                <div class="col-lg-8">
+                    <span class="eyebrow mb-2">Private Client Privileges</span>
+                    <h2 class="display-5 fw-medium mb-0">Exclusive Offers &amp; <span
+                            class="fst-italic fw-normal text-gold-light">Advisory Mandates</span></h2>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-2 mt-lg-0">
+                    <p class="text-white-50 small fw-light mb-0">Complimentary architectural &amp; financial privileges
+                        reserved for Sold By Khan clients.</p>
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="dark-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill text-dark px-3 py-1"
+                                    style="background: var(--gold); font-size: 0.62rem; letter-spacing: 0.14em;">FOR
+                                    SELLERS</span>
+                                <span class="small text-gold-light fst-italic">Save up to $25,000</span>
+                            </div>
+                            <h3 class="h3 text-white mb-2">Complimentary Staging &amp; 0% Marketing Fee</h3>
+                            <p class="small text-white-50 fw-light">Full architectural interior styling, twilight cinema
+                                production, and global luxury syndication included.</p>
+                        </div>
+                        <button onclick="openOfferModal('Complimentary Staging & 0% Marketing Fee')"
+                            class="btn btn-outline-gold w-100 mt-3">Claim Seller Privilege</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="dark-card p-4 h-100 d-flex flex-column justify-content-between"
+                        style="border-color: rgba(198,164,94,0.55);">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill bg-white text-dark px-3 py-1"
+                                    style="font-size: 0.62rem; letter-spacing: 0.14em;">FOR BUYERS</span>
+                                <span class="small text-gold-light fst-italic">Off-Market Vault</span>
+                            </div>
+                            <h3 class="h3 text-white mb-2">Private Pocket Listings &amp; Legal Closing Credit</h3>
+                            <p class="small text-white-50 fw-light">Preview unlisted homes and presale allocations
+                                before MLS launch, plus complimentary legal review credit.</p>
+                        </div>
+                        <button onclick="openOfferModal('Private Pocket Listings & Legal Closing Credit')"
+                            class="btn btn-gold w-100 mt-3">Unlock Private Vault</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="dark-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill border border-gold-subtle text-gold px-3 py-1"
+                                    style="font-size: 0.62rem; letter-spacing: 0.14em;">COMMERCIAL</span>
+                                <span class="small text-gold-light fst-italic">Portfolio Advisory</span>
+                            </div>
+                            <h3 class="h3 text-white mb-2">Complimentary Cap-Rate &amp; Feasibility Audit</h3>
+                            <p class="small text-white-50 fw-light">Comprehensive zoning, net-proceeds, and cash-flow
+                                modeling for commercial buildings and development land.</p>
+                        </div>
+                        <button onclick="openOfferModal('Complimentary Cap-Rate & Feasibility Audit')"
+                            class="btn btn-outline-gold w-100 mt-3">Request Commercial Audit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. RESIDENTIAL & COMMERCIAL DIVISIONS (IMAGE 6) ==================== -->
+    <section id="divisions" class="py-5 bg-alabaster">
+        <div class="container py-4">
+            <div class="text-center mb-5 reveal">
+                <span class="eyebrow mb-2">Dual-Market Expertise</span>
+                <h2 class="display-5 fw-medium">Explore By <span class="fst-italic fw-normal text-gold-dark">Portfolio
+                        Division</span></h2>
+            </div>
+
+            <div class="row g-4">
+                <!-- Residential Card -->
+                <div class="col-lg-6 reveal">
+                    <div onclick="filterByDivision('Residential')" class="division-card shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+                            alt="Residential Houses, Townhouses & Condos"
+                            onerror="this.src='https://placehold.co/900x600/13171D/C6A45E?text=RESIDENTIAL'">
+                        <div class="division-overlay text-white">
+                            <span class="eyebrow mb-2">Residential</span>
+                            <h3 class="display-6 fw-medium mb-2">Houses, townhouses &amp; condos</h3>
+                            <p class="small text-white-50 fw-light mb-4" style="max-width: 420px;">
+                                First home, move-up or downsizing. See current homes and book a private viewing.
+                            </p>
+                            <span class="underline-cta">View Residential &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commercial Card -->
+                <div class="col-lg-6 reveal">
+                    <div onclick="filterByDivision('Commercial')" class="division-card shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+                            alt="Commercial Buildings, Businesses & Land"
+                            onerror="this.src='https://placehold.co/900x600/13171D/C6A45E?text=COMMERCIAL'">
+                        <div class="division-overlay text-white">
+                            <span class="eyebrow mb-2">Commercial</span>
+                            <h3 class="display-6 fw-medium mb-2">Buildings, businesses &amp; land</h3>
+                            <p class="small text-white-50 fw-light mb-4" style="max-width: 420px;">
+                                Investment property, turnkey businesses and development sites.
+                            </p>
+                            <span class="underline-cta">View Commercial &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. START WITH YOUR BUDGET SECTION (IMAGE 1) ==================== -->
+    <section id="budget-section" class="py-5 bg-slate-deep text-white border-top border-bottom border-gold-subtle">
+        <div class="container py-4">
+            <div class="mb-4 reveal">
+                <span class="eyebrow mb-2">Find Your Dream Home</span>
+                <h2 class="display-4 fw-medium text-white mb-0">Start with your budget.</h2>
+            </div>
+
+            <div class="row g-3 reveal" id="budgetTilesRow">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <button type="button" onclick="selectBudgetTier('0-500k', this)" class="budget-tile">$0 –
+                        $500k</button>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <button type="button" onclick="selectBudgetTier('500k-800k', this)" class="budget-tile">$500 –
+                        $800k</button>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <button type="button" onclick="selectBudgetTier('800k-1m', this)" class="budget-tile">$800k –
+                        $1m</button>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <button type="button" onclick="selectBudgetTier('1m-1.5m', this)" class="budget-tile">$1m –
+                        $1.5m</button>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <button type="button" onclick="selectBudgetTier('1.5m-3m', this)" class="budget-tile">$1.5m
+                        +</button>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <button type="button" onclick="selectBudgetTier('3m+', this)" class="budget-tile">$3m +</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CURATED LISTINGS PORTFOLIO ==================== -->
+    <section id="properties" class="py-5 bg-alabaster">
+        <div class="container py-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 reveal">
+                <div>
+                    <span class="eyebrow text-gold-dark mb-2">Active &amp; Exclusive Portfolio</span>
+                    <h2 class="display-5 fw-medium mb-0">Featured <span class="fst-italic fw-normal">Properties</span>
+                    </h2>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button onclick="resetFilters()" class="btn btn-sm btn-dark rounded-pill px-3.5 py-2 text-uppercase"
+                        style="font-size: 0.68rem; letter-spacing: 0.12em;">All Listings</button>
+                    <button onclick="filterByDivision('Residential')"
+                        class="btn btn-sm btn-outline-dark rounded-pill px-3.5 py-2 text-uppercase"
+                        style="font-size: 0.68rem; letter-spacing: 0.12em;">Residential</button>
+                    <button onclick="filterByDivision('Commercial')"
+                        class="btn btn-sm btn-outline-dark rounded-pill px-3.5 py-2 text-uppercase"
+                        style="font-size: 0.68rem; letter-spacing: 0.12em;">Commercial</button>
+                </div>
+            </div>
+
+            <div id="activeFilterNotice"
+                class="alert alert-warning d-none justify-content-between align-items-center rounded-3 border-gold-subtle py-2 px-3 small"
+                style="background: #F6EFE0;">
+                <span id="activeFilterLabel">Showing filtered residences</span>
+                <button onclick="resetFilters()" class="btn btn-link btn-sm text-dark fw-semibold p-0">Clear
+                    Filter</button>
+            </div>
+
+            <div id="listingsGrid" class="row g-4">
+                <!-- Rendered cleanly via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES SECTION (NEWLY ADDED) ==================== -->
+    <section id="services" class="py-5 bg-stone-warm border-top border-bottom">
+        <div class="container py-4">
+            <div class="row align-items-end mb-5 reveal">
+                <div class="col-lg-7">
+                    <span class="eyebrow text-gold-dark mb-2">Bespoke Advisory</span>
+                    <h2 class="display-5 fw-medium mb-0">Comprehensive Real Estate <span
+                            class="fst-italic fw-normal">Services</span></h2>
+                </div>
+                <div class="col-lg-5 mt-2 mt-lg-0">
+                    <p class="text-muted small fw-light mb-0">End-to-end representation engineered to protect your
+                        equity, simplify complex negotiations, and maximize asset value.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="luxury-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3 bg-obsidian text-gold"
+                                style="width: 48px; height: 48px;">
+                                <i data-lucide="home" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <h3 class="h4 fw-semibold mb-2">Luxury Residential Sales</h3>
+                            <p class="small text-muted fw-light">Editorial staging, cinematic architectural tours, and
+                                precision pricing strategies to achieve record sale prices.</p>
+                        </div>
+                        <a href="#valuation"
+                            class="small text-gold-dark text-decoration-none fw-medium mt-3 d-inline-flex align-items-center gap-1">Request
+                            Valuation <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="luxury-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3 bg-obsidian text-gold"
+                                style="width: 48px; height: 48px;">
+                                <i data-lucide="key" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <h3 class="h4 fw-semibold mb-2">Private Buyer Acquisition</h3>
+                            <p class="small text-muted fw-light">Priority access to off-market homes, presale VIP
+                                allocations, and sharp contract negotiation for families.</p>
+                        </div>
+                        <button onclick="openConsultModal('Private Buyer Acquisition')"
+                            class="btn btn-link p-0 text-start small text-gold-dark text-decoration-none fw-medium mt-3 d-inline-flex align-items-center gap-1">Start
+                            Buyer Search <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></button>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="luxury-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3 bg-obsidian text-gold"
+                                style="width: 48px; height: 48px;">
+                                <i data-lucide="building-2" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <h3 class="h4 fw-semibold mb-2">Commercial &amp; Land</h3>
+                            <p class="small text-muted fw-light">Acquisition and disposition of retail plazas,
+                                multi-family buildings, turnkey businesses, and development assemblies.</p>
+                        </div>
+                        <button onclick="openConsultModal('Commercial & Land Advisory')"
+                            class="btn btn-link p-0 text-start small text-gold-dark text-decoration-none fw-medium mt-3 d-inline-flex align-items-center gap-1">Consult
+                            Commercial Desk <i data-lucide="arrow-right"
+                                style="width: 14px; height: 14px;"></i></button>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="luxury-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3 bg-obsidian text-gold"
+                                style="width: 48px; height: 48px;">
+                                <i data-lucide="trending-up" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <h3 class="h4 fw-semibold mb-2">Portfolio &amp; Relocation</h3>
+                            <p class="small text-muted fw-light">White-glove relocation logistics, mortgage structuring,
+                                and long-term wealth growth planning.</p>
+                        </div>
+                        <button onclick="openConsultModal('Portfolio & Relocation Strategy')"
+                            class="btn btn-link p-0 text-start small text-gold-dark text-decoration-none fw-medium mt-3 d-inline-flex align-items-center gap-1">Book
+                            Strategy Session <i data-lucide="arrow-right"
+                                style="width: 14px; height: 14px;"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. TOOLKIT: CALCULATORS FOR EVERY STAGE + FILLED GOLD RANGE BARS (IMAGES 2 & 3) ==================== -->
+    <section id="toolkit" class="py-5 bg-alabaster">
+        <div class="container py-4">
+            <div class="mb-4 reveal">
+                <span class="eyebrow text-gold-dark mb-2">Toolkit</span>
+                <h2 class="display-4 fw-medium text-obsidian mb-0">Calculators for every stage.</h2>
+            </div>
+
+            <!-- 4 Interactive Stage Cards (Image 2) -->
+            <div class="row g-3 mb-5 reveal">
+                <div class="col-sm-6 col-lg-3">
+                    <div onclick="switchCalculator('mortgage', this)" class="calc-tool-card active">
+                        <h3 class="h4 fw-semibold mb-1">Mortgage payment</h3>
+                        <p class="small text-muted mb-3">Payment, interest and cash to close.</p>
+                        <span class="underline-cta text-obsidian fw-semibold">OPEN</span>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div onclick="switchCalculator('affordability', this)" class="calc-tool-card">
+                        <h3 class="h4 fw-semibold mb-1">Affordability</h3>
+                        <p class="small text-muted mb-3">Your price range under Canadian rules.</p>
+                        <span class="underline-cta text-obsidian fw-semibold">OPEN</span>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div onclick="switchCalculator('transfer', this)" class="calc-tool-card">
+                        <h3 class="h4 fw-semibold mb-1">BC transfer tax</h3>
+                        <p class="small text-muted mb-3">Know your closing costs up front.</p>
+                        <span class="underline-cta text-obsidian fw-semibold">OPEN</span>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div onclick="switchCalculator('proceeds', this)" class="calc-tool-card">
+                        <h3 class="h4 fw-semibold mb-1">Net proceeds</h3>
+                        <p class="small text-muted mb-3">What you take home when you sell.</p>
+                        <span class="underline-cta text-obsidian fw-semibold">OPEN</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Calculator Panel with Filled Gold Progress Sliders (Image 3 UI) -->
+            <div class="luxury-card p-4 p-md-5 reveal">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-7">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 id="calcActiveTitle" class="h2 fw-semibold mb-0">Mortgage Payment Estimator</h3>
+                            <span class="badge rounded-pill bg-stone-warm text-dark px-3 py-2 border">25-Year
+                                Amortization</span>
+                        </div>
+
+                        <!-- Slider 1: Home Price -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label id="slider1Label" for="homePriceRange" class="text-muted small fw-medium">Home
+                                    price</label>
+                                <span id="homePriceVal" class="fw-semibold fs-5 text-obsidian">$900,000.00</span>
+                            </div>
+                            <input type="range" id="homePriceRange" class="luxury-range" min="250000" max="5000000"
+                                step="25000" value="900000">
+                        </div>
+
+                        <!-- Slider 2: Down Payment -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label id="slider2Label" for="downPaymentRange" class="text-muted small fw-medium">Down
+                                    payment</label>
+                                <span id="downPaymentVal" class="fw-semibold fs-5 text-obsidian">20%
+                                    ($180,000.00)</span>
+                            </div>
+                            <input type="range" id="downPaymentRange" class="luxury-range" min="5" max="80" step="1"
+                                value="20">
+                        </div>
+
+                        <!-- Slider 3: Interest Rate -->
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label id="slider3Label" for="interestRateRange"
+                                    class="text-muted small fw-medium">Interest rate</label>
+                                <span id="interestRateVal" class="fw-semibold fs-5 text-obsidian">4.50%</span>
+                            </div>
+                            <input type="range" id="interestRateRange" class="luxury-range" min="2.0" max="8.5"
+                                step="0.05" value="4.50">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Financial Summary Card -->
+                    <div class="col-lg-5">
+                        <div class="p-4 p-md-5 rounded-4 bg-obsidian text-white border border-gold-subtle">
+                            <span id="calcResultEyebrow" class="eyebrow mb-2">Estimated Monthly Payment</span>
+                            <div id="calcPrimaryOutput"
+                                class="display-4 font-serif-editorial fw-semibold text-gold-light mb-3">$3,985</div>
+                            <p id="calcResultNote" class="small text-white-50 fw-light mb-4">
+                                Based on a principal mortgage of <strong id="calcPrincipalNote"
+                                    class="text-white">$720,000</strong> at <strong id="calcRateNote"
+                                    class="text-white">4.50%</strong> interest.
+                            </p>
+
+                            <div
+                                class="border-top border-secondary border-opacity-25 pt-3 mb-4 d-flex justify-content-between small">
+                                <span id="calcSecondaryLabel" class="text-white-50">Est. BC Property Transfer
+                                    Tax:</span>
+                                <span id="calcSecondaryOutput" class="fw-semibold text-white">$16,000</span>
+                            </div>
+
+                            <button onclick="openConsultModal('Pre-Approval & Financing Strategy')"
+                                class="btn btn-gold w-100">Get Pre-Approved With Khan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <!-- Left Column: Portrait & Floating Credential -->
+                <div class="col-lg-5">
+                    <div class="portrait-wrapper">
+                        <div class="portrait-accent-frame"></div>
+
+                        <div class="portrait-card">
+                            <img src="img/khan_img.jpg" alt="Alamgir Khan - Personal Real Estate Corporation"
+                                onerror="this.src='https://placehold.co/800x1000/14171D/836E4A?text=ALAMGIR+KHAN'">
+                            <div class="portrait-overlay">
+                                <p class="portrait-quote">
+                                    "Committed to listening to my clients, focusing on their needs, and making my home,
+                                    your home."
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="credential-badge">
+                            <div class="credential-icon">
+                                <i data-lucide="award" style="width: 20px; height: 20px;"></i>
+                            </div>
+                            <div>
+                                <div
+                                    style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 600;">
+                                    Surrey Specialist
+                                </div>
+                                <div style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.78);">
+                                    Top 1% Realtor®
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Biography, Pillars & Contact -->
+                <div class="col-lg-7 ps-lg-5">
+                    <span class="eyebrow-label">The Principal Advisor</span>
+                    <h2 class="advisor-heading">Alamgir <span>Khan</span></h2>
+                    <p class="advisor-subtitle">Personal Real Estate Corporation</p>
+
+                    <div class="advisor-bio">
+                        <p>
+                            With years of real estate service in the Surrey area, I can assure you that you are in good
+                            hands with me. I am committed to listening to my clients, focusing on their needs, and using
+                            keen negotiating skills to ensure a successful transaction.
+                        </p>
+                        <p>
+                            My intimate knowledge of the Surrey region, and my experiences of having lived here all of
+                            my life, give me enthusiasm and a desire to make my home, your home.
+                        </p>
+                    </div>
+
+                    <!-- Core Service Pillars -->
+
+
+                    <!-- Signature & Direct Contact Buttons -->
+                    <div class="signature-block">
+                        <div>
+                            <p class="signature-script">Alamgir Khan</p>
+                            <p class="signature-caption mb-0">Personal Real Estate Corporation</p>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="tel:6048255171" class="btn-phone-outline">
+                                <i data-lucide="phone"
+                                    style="width: 15px; height: 15px; color: var(--gold);"></i>
+                                <span>604-825-5171</span>
+                            </a>
+
+                            <a href="tel:6048255171" class="btn-bronze-primary">
+                                <span>Contact Alamgir</span>
+                                <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 6. RECOGNITION, ACHIEVEMENTS & TIMELINE (IMAGES 4 & 5) ==================== -->
+    <section id="recognition" class="py-5 bg-stone-warm border-top">
+        <div class="container py-4">
+            <div class="mb-4 reveal">
+                <span class="eyebrow text-gold-dark mb-2">Award-Winning Realtor&reg;</span>
+                <h2 class="display-4 fw-medium text-obsidian mb-0">Recognition &amp; achievements.</h2>
+            </div>
+
+            <!-- Award Badges Grid (Image 4) -->
+            <div class="row g-3 mb-5 reveal" id="awardsBadgeGrid">
+                <!-- Populated cleanly via JS -->
+            </div>
+
+            <!-- Chronological Awards & Trust Timeline (Image 5) -->
+            <div class="luxury-card p-4 p-md-5 reveal">
+                <div class="row align-items-end pb-4 mb-3 border-bottom">
+                    <div class="col-lg-8">
+                        <span class="eyebrow text-gold-dark mb-2">Awards &amp; Trust</span>
+                        <h3 class="display-5 fw-medium mb-0">Recognized by Royal LePage, trusted by Surrey families.
+                        </h3>
+                    </div>
+                    <div class="col-lg-4 mt-2 mt-lg-0">
+                        <p class="small text-muted fw-light mb-0">Awards are issued by Royal LePage &amp; Fraser Valley
+                            Real Estate Board across consecutive years of top-tier client results.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-row row align-items-center">
+                    <div class="col-sm-3 col-md-2 font-serif-editorial fs-2 text-gold-dark">2023</div>
+                    <div class="col-sm-9 col-md-10 fw-medium small">Medallion Club &bull; Executive Circle Award</div>
+                </div>
+                <div class="timeline-row row align-items-center">
+                    <div class="col-sm-3 col-md-2 font-serif-editorial fs-2 text-gold-dark">2022</div>
+                    <div class="col-sm-9 col-md-10 fw-medium small">Medallion Club &bull; Diamond Award &bull; Top Tier
+                        Member &bull; Excellence Award &bull; Executive Circle Award</div>
+                </div>
+                <div class="timeline-row row align-items-center">
+                    <div class="col-sm-3 col-md-2 font-serif-editorial fs-2 text-gold-dark">2021</div>
+                    <div class="col-sm-9 col-md-10 fw-medium small">Medallion Club &bull; Diamond Award &bull; National
+                        Top 2% Award</div>
+                </div>
+                <div class="timeline-row row align-items-center">
+                    <div class="col-sm-3 col-md-2 font-serif-editorial fs-2 text-gold-dark">2020</div>
+                    <div class="col-sm-9 col-md-10 fw-medium small">Medallion Club &bull; National Top 5% Award</div>
+                </div>
+                <div class="timeline-row row align-items-center border-bottom-0">
+                    <div class="col-sm-3 col-md-2 font-serif-editorial fs-2 text-gold-dark">2019</div>
+                    <div class="col-sm-9 col-md-10 fw-medium small">Medallion Club &bull; President's Gold Award</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FREQUENTLY ASKED QUESTIONS (NEWLY ADDED) ==================== -->
+    <section id="faq" class="py-5 bg-alabaster border-top">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-4 reveal">
+                    <span class="eyebrow text-gold-dark mb-2">Client Clarity</span>
+                    <h2 class="display-5 fw-medium mb-3">Frequently Asked <span
+                            class="fst-italic fw-normal">Questions</span></h2>
+                    <p class="small text-muted fw-light mb-4">
+                        Answers to common questions regarding buying, selling, commercial acquisitions, and our VIP
+                        marketing privileges.
+                    </p>
+                    <button onclick="openConsultModal('Direct Question for Khan')"
+                        class="btn btn-dark rounded-pill px-4 py-2.5 text-uppercase"
+                        style="font-size: 0.72rem; letter-spacing: 0.14em;">Ask Khan Directly</button>
+                </div>
+
+                <div class="col-lg-8 reveal">
+                    <div class="accordion accordion-luxury" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    What is included in your 0% Marketing Fee &amp; Complimentary Staging offer?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small text-muted fw-light lh-lg">
+                                    When you list exclusively with Sold By Khan, we cover 100% of upfront architectural
+                                    photography, 4K twilight drone cinema, luxury interior staging curation, and
+                                    targeted international buyer campaigns with zero upfront marketing fees.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">
+                                    Do you represent both residential homebuyers and commercial investors?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small text-muted fw-light lh-lg">
+                                    Yes. Our practice operates two specialized divisions: Residential (detached estates,
+                                    townhouses, and luxury condos) and Commercial (retail buildings, turnkey businesses,
+                                    multi-family assets, and land assemblies).
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3">
+                                    How can I access off-market pocket listings before they appear on MLS?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small text-muted fw-light lh-lg">
+                                    By registering for our Private Buyer Vault or booking a 15-minute strategy call, you
+                                    receive immediate alerts on private seller mandates, developer presale allocations,
+                                    and discreet off-market opportunities matching your budget tier.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq4">
+                                    How accurate is your confidential home valuation compared to automated estimates?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body small text-muted fw-light lh-lg">
+                                    Automated algorithms miss custom renovations, lot orientation, and private
+                                    off-market sales. Khan personally prepares a comparative market dossier evaluating
+                                    active absorption rates, micro-neighborhood demand, and net seller proceeds.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONFIDENTIAL HOME VALUATION SECTION ==================== -->
+    <section id="valuation" class="py-5 bg-obsidian text-white">
+        <div class="container py-4">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5 reveal">
+                    <span class="eyebrow mb-2">Confidential Appraisal</span>
+                    <h2 class="display-5 fw-medium mb-3">Discover Your Property's <span
+                            class="fst-italic fw-normal text-gold-light">True Market Value</span></h2>
+                    <p class="small text-white-50 fw-light lh-lg mb-4">
+                        Receive a bespoke valuation dossier prepared personally by Khan within 24 hours—with zero
+                        obligation.
+                    </p>
+                    <div class="d-flex align-items-center gap-3 text-gold-light small">
+                        <i data-lucide="shield-check" style="width: 20px; height: 20px;"></i>
+                        <span>100% Confidential &bull; Includes VIP Seller Offer Eligibility</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 reveal">
+                    <form id="valuationForm" class="p-4 p-md-5 rounded-4 bg-charcoal border border-gold-subtle">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label eyebrow mb-1" style="font-size: 0.62rem;">Property
+                                    Address</label>
+                                <input type="text" required
+                                    class="form-control bg-obsidian text-white border-secondary border-opacity-50 py-2.5"
+                                    placeholder="Street Address & City">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label eyebrow mb-1" style="font-size: 0.62rem;">Full Name</label>
+                                <input type="text" required
+                                    class="form-control bg-obsidian text-white border-secondary border-opacity-50 py-2.5"
+                                    placeholder="Your Full Name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label eyebrow mb-1" style="font-size: 0.62rem;">Email Address</label>
+                                <input type="email" required
+                                    class="form-control bg-obsidian text-white border-secondary border-opacity-50 py-2.5"
+                                    placeholder="name@domain.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label eyebrow mb-1" style="font-size: 0.62rem;">Phone Number</label>
+                                <input type="tel" required
+                                    class="form-control bg-obsidian text-white border-secondary border-opacity-50 py-2.5"
+                                    placeholder="+1 (604) 555-0194">
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-gold w-100 py-3">Request Confidential
+                                    Valuation</button>
+                            </div>
+                        </div>
+                        <div id="valuationSuccess" class="alert alert-success mt-3 mb-0 d-none small">
+                            Thank you! Khan's private advisory desk has received your valuation request and will respond
+                            within 24 hours.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-obsidian text-white-50 pt-5 pb-4 border-top border-secondary border-opacity-25">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-4">
+                    <a class=" d-flex align-items-center gap-2.5 text-decoration-none" href="#">
+                        <svg width="34" height="42" viewBox="0 0 38 46" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path
+                                d="M19 2C10.163 2 3 9.163 3 18C3 27.6 15.8 39.2 18.3 41.4C18.7 41.75 19.3 41.75 19.7 41.4C22.2 39.2 35 27.6 35 18C35 9.163 27.837 2 19 2Z"
+                                stroke="rgba(131, 110, 74, 1)" stroke-width="2.2" stroke-linejoin="round" />
+                            <path d="M11.5 18.5L19 12L26.5 18.5" stroke="rgba(131, 110, 74, 1)" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M14 17V24.5H24V17" stroke="rgba(131, 110, 74, 1)" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="lh-1 ms-1">
+                            <div class="text-white fw-normal" style="letter-spacing: 0.25em; font-size: 0.95rem;">
+                                ALAMGIR KHAN</div>
+                            <div class="text-white-50 mt-1"
+                                style="letter-spacing: 0.14em; font-size: 0.5rem; text-transform: uppercase;">Personal
+                                Real Estate Corporation,</div>
+                            <div class="text-gold-light mt-1"
+                                style="letter-spacing: 0.18em; font-size: 0.5rem; text-transform: uppercase;">Top 1%
+                                Realtor&reg;</div>
+                        </div>
+                    </a>
+                    <!-- <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 border border-gold-subtle bg-charcoal" style="width: 40px; height: 40px;">
+                            <span class="font-serif-editorial fs-4 fw-semibold text-gold">SK</span>
+                        </div>
+                        <span class="text-white fw-medium" style="letter-spacing: 0.22em;">SOLD BY KHAN</span>
+                    </div> -->
+                    <p class="small fw-light">Award-winning residential and commercial real estate advisory. Royal
+                        LePage Medallion Club &amp; Diamond Award Recipient.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="eyebrow mb-3">Explore</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="#exclusive-offers" class="text-white-50 text-decoration-none">VIP Offers</a></li>
+                        <li><a href="#divisions" class="text-white-50 text-decoration-none">Residential &amp;
+                                Commercial</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none">Services</a></li>
+                        <li><a href="#toolkit" class="text-white-50 text-decoration-none">Calculators</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="eyebrow mb-3">Credentials</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="#recognition" class="text-white-50 text-decoration-none">Recognition &amp;
+                                Awards</a></li>
+                        <li><a href="#faq" class="text-white-50 text-decoration-none">Client FAQ</a></li>
+                        <li><a href="#valuation" class="text-white-50 text-decoration-none">Home Valuation</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="eyebrow mb-3">Direct Contact</h6>
+                    <p class="small mb-1 text-white">Surrey &amp; Greater Vancouver, BC</p>
+                    <p class="small mb-1">+1 (604) 555-0194</p>
+                    <p class="small text-gold">private@soldbykhan.com</p>
+                </div>
+            </div>
+            <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small">
+                <span>&copy; 2026 SOLD BY KHAN. All Rights Reserved.</span>
+                <span>Royal LePage &bull; Independent REALTOR&reg;</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOOTSTRAP MODALS (PROPERTY, OFFER, CONSULTATION, SHORTLIST) ==================== -->
+    <!-- Consultation / Offer Modal -->
+    <div class="modal fade" id="actionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-charcoal text-white border border-gold-subtle rounded-4 p-2">
+                <div class="modal-header border-0">
+                    <div>
+                        <span id="modalEyebrow" class="eyebrow mb-1">Private Desk</span>
+                        <h4 id="modalTitle" class="modal-title font-serif-editorial fs-2 text-white">Schedule
+                            Consultation</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="modalForm" class="d-grid gap-3">
+                        <input type="text" required
+                            class="form-control bg-obsidian text-white border-secondary border-opacity-50 py-2.5"
+                            placeholder="Full Name">
+                        <input type="email" required
+                            class="form-control bg-obsidian text-white border-secondary border-opacity-50 py-2.5"
+                            placeholder="Email Address">
+                        <input type="tel" required
+                            class="form-control bg-obsidian text-white border-secondary border-opacity-50 py-2.5"
+                            placeholder="Phone / WhatsApp">
+                        <textarea id="modalNotes" rows="2"
+                            class="form-control bg-obsidian text-white border-secondary border-opacity-50"
+                            placeholder="Preferred timeline or inquiry details..."></textarea>
+                        <button type="submit" class="btn btn-gold py-2.5">Confirm Request</button>
+                    </form>
+                    <div id="modalSuccess" class="alert alert-success mt-3 mb-0 d-none small">
+                        Request confirmed! Khan's private desk will contact you shortly.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Detail Modal -->
+    <div class="modal fade" id="propertyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-alabaster text-obsidian rounded-4 overflow-hidden border-0">
+                <div id="propertyModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Shortlist Modal -->
+    <div class="modal fade" id="shortlistModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-charcoal text-white border border-gold-subtle rounded-4">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title font-serif-editorial fs-3">Saved Estates Shortlist</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="shortlistModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Optimized Application Script -->
+    <script>
+        lucide.createIcons();
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('luxuryPreloader');
+                if (preloader) preloader.classList.add('loaded');
+            }, 450);
+        });
+        // 1. Portfolio Data (Supports Residential/Commercial & Budget Tiers from Image 1)
+        const listings = [
+            {id: 1, title: "South Surrey Modern Residence", division: "Residential", budget: "1.5m-3m", price: "$2,480,000", location: "South Surrey, BC", beds: 5, baths: 6, sqft: "4,650", status: "Exclusive", img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=85", desc: "Custom architectural residence featuring soaring ceilings, spice kitchen, radiant heated floors, and landscaped resort backyard."},
+            {id: 2, title: "Panorama Ridge Family Estate", division: "Residential", budget: "1m-1.5m", price: "$1,390,000", location: "Panorama Ridge, Surrey", beds: 4, baths: 4, sqft: "3,280", status: "New Listing", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85", desc: "Refined 3-level family residence with legal suite, mountain views, quartz waterfall island, and private cul-de-sac frontage."},
+            {id: 3, title: "Guildford Sky Penthouse", division: "Residential", budget: "500k-800k", price: "$749,000", location: "Surrey Central, BC", beds: 2, baths: 2, sqft: "1,140", status: "Featured", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85", desc: "Corner panoramic sky residence with floor-to-ceiling windows, concierge lobby, wellness spa, and EV-ready parking."},
+            {id: 4, title: "White Rock Oceanview Villa", division: "Residential", budget: "3m+", price: "$3,650,000", location: "White Rock, BC", beds: 5, baths: 6, sqft: "5,120", status: "VIP Pocket", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=85", desc: "Unobstructed Semiahmoo Bay ocean vistas, rooftop sunset terrace, elevator access, and chef's Miele appliance package."},
+            {id: 5, title: "Fraser Hwy Commercial Plaza", division: "Commercial", budget: "3m+", price: "$4,850,000", location: "Fleetwood, Surrey", beds: 0, baths: 4, sqft: "9,400", status: "Commercial", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85", desc: "High-exposure retail & professional office strata building with triple-net anchor tenants and strong 6.4% cap rate."},
+            {id: 6, title: "Morgan Creek Townhome", division: "Residential", budget: "800k-1m", price: "$945,000", location: "Morgan Creek, BC", beds: 3, baths: 3, sqft: "2,050", status: "Exclusive", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85", desc: "End-unit luxury townhome bordering championship golf fairways with double side-by-side garage and private patio."}
+        ];
+
+        let savedIds = [1];
+        let activeDivision = 'all';
+        let activeBudget = 'all';
+
+        // Render Listings
+        function renderListings() {
+            const grid = document.getElementById('listingsGrid');
+            const notice = document.getElementById('activeFilterNotice');
+            const filtered = listings.filter(item => {
+                const matchDiv = activeDivision === 'all' || item.division === activeDivision;
+                const matchBud = activeBudget === 'all' || item.budget === activeBudget;
+                return matchDiv && matchBud;
+            });
+
+            if (activeDivision !== 'all' || activeBudget !== 'all') {
+                notice.classList.remove('d-none');
+                notice.classList.add('d-flex');
+                document.getElementById('activeFilterLabel').textContent = `Showing ${filtered.length} property(s) • Division: ${activeDivision.toUpperCase()} • Budget: ${activeBudget.toUpperCase()}`;
+            } else {
+                notice.classList.add('d-none');
+                notice.classList.remove('d-flex');
+            }
+
+            grid.innerHTML = filtered.length ? filtered.map(p => {
+                const isSaved = savedIds.includes(p.id);
+                return `
+                <div class="col-md-6 col-lg-4">
+                    <div onclick="openPropertyDetail(${p.id})" class="luxury-card h-100 d-flex flex-column justify-content-between" style="cursor:pointer;">
+                        <div>
+                            <div class="position-relative overflow-hidden" style="height: 240px;">
+                                <img src="${p.img}" alt="${p.title}" class="w-100 h-100 object-fit-cover">
+                                <span class="position-absolute top-0 start-0 m-3 badge rounded-pill bg-obsidian text-gold px-3 py-1.5" style="font-size:0.62rem; letter-spacing:0.14em;">${p.status}</span>
+                                <button onclick="toggleSave(event, ${p.id})" aria-label="Save property" class="position-absolute top-0 end-0 m-3 btn btn-sm rounded-circle ${isSaved ? 'text-dark' : 'bg-dark bg-opacity-75 text-white'}" style="${isSaved ? 'background:var(--gold);' : ''} width:34px; height:34px;">
+                                    <i data-lucide="heart" style="width:14px; height:14px;"></i>
+                                </button>
+                                <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(to top, rgba(11,13,16,0.85), transparent);">
+                                    <div class="font-serif-editorial fs-3 fw-semibold lh-1">${p.price}</div>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="eyebrow text-gold-dark mb-1" style="font-size:0.62rem;">${p.division} &bull; ${p.location}</div>
+                                <h3 class="h4 fw-semibold mb-1">${p.title}</h3>
+                            </div>
+                        </div>
+                        <div class="px-4 py-3 bg-stone-warm border-top d-flex justify-content-between align-items-center small text-muted">
+                            <span>${p.beds > 0 ? p.beds + ' Beds &bull; ' : ''}${p.baths} Baths &bull; ${p.sqft} Sq.Ft.</span>
+                            <span class="text-gold-dark fw-semibold">Details &rarr;</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('') : `<div class="col-12 text-center py-5"><p class="text-muted">No active listings in this exact tier. Contact Khan for off-market inventory.</p><button onclick="resetFilters()" class="btn btn-dark rounded-pill px-4">Reset Filters</button></div>`;
+
+            lucide.createIcons();
+        }
+
+        function filterByDivision(div) {
+            activeDivision = div;
+            renderListings();
+            document.getElementById('properties').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function selectBudgetTier(tier, btn) {
+            document.querySelectorAll('.budget-tile').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            activeBudget = tier;
+            renderListings();
+            document.getElementById('properties').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function resetFilters() {
+            activeDivision = 'all';
+            activeBudget = 'all';
+            document.querySelectorAll('.budget-tile').forEach(t => t.classList.remove('active'));
+            renderListings();
+        }
+
+        document.getElementById('heroSearchForm').addEventListener('submit', e => {
+            e.preventDefault();
+            activeDivision = document.getElementById('heroCategory').value;
+            activeBudget = document.getElementById('heroBudget').value;
+            renderListings();
+            document.getElementById('properties').scrollIntoView({behavior: 'smooth'});
+        });
+
+        // 2. Filled Gold Progress Range Sliders & Multi-Stage Calculator (Images 2 & 3)
+        let currentCalcMode = 'mortgage';
+        const priceRange = document.getElementById('homePriceRange');
+        const downRange = document.getElementById('downPaymentRange');
+        const rateRange = document.getElementById('interestRateRange');
+
+        function paintRangeFill(slider) {
+            const min = parseFloat(slider.min);
+            const max = parseFloat(slider.max);
+            const val = parseFloat(slider.value);
+            const pct = ((val - min) / (max - min)) * 100;
+            slider.style.background = `linear-gradient(to right, #C6A45E 0%, #C6A45E ${pct}%, #2C3036 ${pct}%, #2C3036 100%)`;
+        }
+
+        function calcBCTax(price) {
+            let tax = 0;
+            if (price <= 200000) tax = price * 0.01;
+            else if (price <= 2000000) tax = 2000 + (price - 200000) * 0.02;
+            else if (price <= 3000000) tax = 38000 + (price - 2000000) * 0.03;
+            else tax = 68000 + (price - 3000000) * 0.05;
+            return Math.round(tax);
+        }
+
+        function updateCalculator() {
+            [priceRange, downRange, rateRange].forEach(paintRangeFill);
+            const price = +priceRange.value;
+            const downPct = +downRange.value;
+            const rate = +rateRange.value;
+            const downAmt = price * (downPct / 100);
+            const principal = price - downAmt;
+            const monthlyRate = (rate / 100) / 12;
+            const n = 25 * 12;
+            const monthly = principal * (monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
+            const bcTax = calcBCTax(price);
+
+            document.getElementById('homePriceVal').textContent = '$' + price.toLocaleString('en-US', {minimumFractionDigits: 2});
+            document.getElementById('downPaymentVal').textContent = `${downPct}% ($${downAmt.toLocaleString('en-US', {minimumFractionDigits: 2})})`;
+            document.getElementById('interestRateVal').textContent = rate.toFixed(2) + '%';
+
+            if (currentCalcMode === 'mortgage') {
+                document.getElementById('calcResultEyebrow').textContent = 'Estimated Monthly Payment';
+                document.getElementById('calcPrimaryOutput').textContent = '$' + Math.round(monthly).toLocaleString();
+                document.getElementById('calcResultNote').innerHTML = `Based on a principal mortgage of <strong class="text-white">$${Math.round(principal).toLocaleString()}</strong> at <strong class="text-white">${rate.toFixed(2)}%</strong> interest.`;
+                document.getElementById('calcSecondaryLabel').textContent = 'Est. BC Property Transfer Tax:';
+                document.getElementById('calcSecondaryOutput').textContent = '$' + bcTax.toLocaleString();
+            } else if (currentCalcMode === 'affordability') {
+                const maxPurchase = Math.round(price * 1.15);
+                document.getElementById('calcResultEyebrow').textContent = 'Est. Buying Power';
+                document.getElementById('calcPrimaryOutput').textContent = '$' + maxPurchase.toLocaleString();
+                document.getElementById('calcResultNote').innerHTML = `Qualified range factoring <strong class="text-white">${downPct}%</strong> down payment under Canadian stress-test guidelines.`;
+                document.getElementById('calcSecondaryLabel').textContent = 'Est. Monthly Carrying Cost:';
+                document.getElementById('calcSecondaryOutput').textContent = '$' + Math.round(monthly).toLocaleString() + '/mo';
+            } else if (currentCalcMode === 'transfer') {
+                document.getElementById('calcResultEyebrow').textContent = 'BC Property Transfer Tax';
+                document.getElementById('calcPrimaryOutput').textContent = '$' + bcTax.toLocaleString();
+                document.getElementById('calcResultNote').innerHTML = `Calculated on a purchase price of <strong class="text-white">$${price.toLocaleString()}</strong> in British Columbia.`;
+                document.getElementById('calcSecondaryLabel').textContent = 'Total Cash Needed w/ Down Payment:';
+                document.getElementById('calcSecondaryOutput').textContent = '$' + Math.round(downAmt + bcTax).toLocaleString();
+            } else if (currentCalcMode === 'proceeds') {
+                const netHome = Math.round(price - principal - (price * 0.032));
+                document.getElementById('calcResultEyebrow').textContent = 'Estimated Net Seller Proceeds';
+                document.getElementById('calcPrimaryOutput').textContent = '$' + Math.max(0, netHome).toLocaleString();
+                document.getElementById('calcResultNote').innerHTML = `Includes our <strong class="text-gold-light">0% Marketing Fee VIP Privilege</strong> after mortgage discharge.`;
+                document.getElementById('calcSecondaryLabel').textContent = 'VIP Staging & Marketing Savings:';
+                document.getElementById('calcSecondaryOutput').textContent = '$18,500 Saved';
+            }
+        }
+
+        function switchCalculator(mode, cardEl) {
+            currentCalcMode = mode;
+            document.querySelectorAll('.calc-tool-card').forEach(c => c.classList.remove('active'));
+            cardEl.classList.add('active');
+            const titles = {
+                mortgage: 'Mortgage Payment Estimator',
+                affordability: 'Home Affordability Calculator',
+                transfer: 'BC Property Transfer Tax Calculator',
+                proceeds: 'Seller Net Proceeds Calculator'
+            };
+            document.getElementById('calcActiveTitle').textContent = titles[mode];
+            updateCalculator();
+        }
+
+        [priceRange, downRange, rateRange].forEach(el => el.addEventListener('input', updateCalculator));
+
+        // 3. Awards & Recognition Badges Grid (Image 4)
+        const awardsList = [
+            {title: "President's Gold 2019", sub: "ROYAL LEPAGE"},
+            {title: "Medallion 2019", sub: "FRASER VALLEY MLS"},
+            {title: "Medallion 2020", sub: "FRASER VALLEY MLS"},
+            {title: "Medallion 2021", sub: "FRASER VALLEY MLS"},
+            {title: "Medallion 2022", sub: "FRASER VALLEY MLS"},
+            {title: "Medallion 2023", sub: "FRASER VALLEY MLS"},
+            {title: "Top 2% National Award", sub: "ROYAL LEPAGE"},
+            {title: "Top 5% National Award", sub: "ROYAL LEPAGE"},
+            {title: "Top 10% National Award", sub: "ROYAL LEPAGE"},
+            {title: "Diamond Award 2021", sub: "ROYAL LEPAGE"},
+            {title: "Diamond Award 2022", sub: "ROYAL LEPAGE"},
+            {title: "Top Tier 2022", sub: "ROYAL LEPAGE"},
+            {title: "Award of Excellence", sub: "ROYAL LEPAGE"},
+            {title: "Executive Circle 2022", sub: "ROYAL LEPAGE"}
+        ];
+
+        document.getElementById('awardsBadgeGrid').innerHTML = awardsList.map(a => `
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="award-badge-box">
+                    <div class="award-seal">
+                        <i data-lucide="award" class="text-gold-dark" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="eyebrow text-gold-dark d-block mb-1" style="font-size: 0.56rem;">${a.sub}</div>
+                    <div class="small fw-semibold text-obsidian">${a.title}</div>
+                </div>
+            </div>
+        `).join('');
+
+        // 4. Shortlist, Modals & Navbar Scroll Effects
+        function toggleSave(e, id) {
+            e.stopPropagation();
+            savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
+            document.getElementById('shortlistCount').textContent = savedIds.length;
+            renderListings();
+        }
+
+        function openShortlistModal() {
+            const saved = listings.filter(l => savedIds.includes(l.id));
+            document.getElementById('shortlistModalBody').innerHTML = saved.length
+                ? saved.map(s => `<div class="d-flex align-items-center justify-content-between p-2.5 mb-2 rounded-3 bg-obsidian border border-secondary border-opacity-25"><div class="d-flex align-items-center gap-3"><img src="${s.img}" style="width:60px;height:48px;object-fit:cover;" class="rounded-2"><div><div class="fw-semibold small">${s.title}</div><div class="text-gold small">${s.price}</div></div></div><button onclick="openConsultModal('${s.title}')" class="btn btn-sm btn-gold" data-bs-dismiss="modal">Book Tour</button></div>`).join('')
+                : '<p class="text-white-50 small text-center py-4 mb-0">No saved residences yet. Tap the heart icon on any listing.</p>';
+            new bootstrap.Modal(document.getElementById('shortlistModal')).show();
+        }
+
+        function openPropertyDetail(id) {
+            const p = listings.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('propertyModalBody').innerHTML = `
+                <div class="position-relative" style="height: 300px;">
+                    <img src="${p.img}" class="w-100 h-100 object-fit-cover">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 bg-dark p-2 rounded-circle" data-bs-dismiss="modal"></button>
+                    <div class="position-absolute bottom-0 start-0 end-0 p-4 text-white" style="background: linear-gradient(to top, rgba(11,13,16,0.92), transparent);">
+                        <span class="badge bg-gold text-dark mb-1">${p.status}</span>
+                        <h3 class="font-serif-editorial display-6 mb-0">${p.title} &mdash; ${p.price}</h3>
+                        <small class="text-white-50">${p.location}</small>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <p class="small text-muted lh-lg mb-4">${p.desc}</p>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <span class="small fw-medium">${p.beds > 0 ? p.beds + ' Beds &bull; ' : ''}${p.baths} Baths &bull; ${p.sqft} Sq.Ft.</span>
+                        <button onclick="openConsultModal('${p.title}')" data-bs-dismiss="modal" class="btn btn-gold">Schedule Private Viewing</button>
+                    </div>
+                </div>`;
+            new bootstrap.Modal(document.getElementById('propertyModal')).show();
+        }
+
+        function openOfferModal(title) {
+            document.getElementById('modalEyebrow').textContent = 'VIP Client Privilege';
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalSuccess').classList.add('d-none');
+            new bootstrap.Modal(document.getElementById('actionModal')).show();
+        }
+
+        function openConsultModal(context = '') {
+            document.getElementById('modalEyebrow').textContent = 'Private Desk';
+            document.getElementById('modalTitle').textContent = 'Schedule With Khan';
+            document.getElementById('modalSuccess').classList.add('d-none');
+            if (context) document.getElementById('modalNotes').value = 'Inquiry regarding: ' + context;
+            new bootstrap.Modal(document.getElementById('actionModal')).show();
+        }
+
+        document.getElementById('modalForm').addEventListener('submit', e => {
+            e.preventDefault();
+            document.getElementById('modalSuccess').classList.remove('d-none');
+            setTimeout(() => e.target.reset(), 1500);
+        });
+
+        document.getElementById('valuationForm').addEventListener('submit', e => {
+            e.preventDefault();
+            document.getElementById('valuationSuccess').classList.remove('d-none');
+            setTimeout(() => e.target.reset(), 2000);
+        });
+
+        // Scroll Progress & Reveal
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNavbar');
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            document.getElementById('scrollLine').style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+            nav.classList.toggle('scrolled', scrollTop > 40);
+        });
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, {threshold: 0.1});
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Initial Boot
+        renderListings();
+        updateCalculator();
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
